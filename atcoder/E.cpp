@@ -1,8 +1,5 @@
-#include <algorithm>
-#include <iostream>
-#include <vector>
-using namespace std;
-int main() {
+#include "a.h"
+signed main() {
   int N, W, max = 0;
   cin >> N >> W;
   vector<pair<int, int>> v(N);

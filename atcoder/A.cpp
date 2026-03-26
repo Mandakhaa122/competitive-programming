@@ -1,7 +1,5 @@
-#include <iostream>
-#include <vector>
-using namespace std;
-int main() {
+#include "a.h"
+signed main() {
   int a;
   cin >> a;
   vector<int> dp(a + 1), N(a + 1, 0);

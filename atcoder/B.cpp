@@ -1,8 +1,5 @@
-#include <climits>
-#include <iostream>
-#include <vector>
-using namespace std;
-int main() {
+#include "a.h"
+signed main() {
   int a, k;
   cin >> a >> k;
   vector<int> dp(a + 1, INT_MAX), N(a + 1);

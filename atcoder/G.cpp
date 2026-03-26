@@ -1,37 +1,34 @@
-#include "lol.h"
-using namespace std;
+#include "a.h"
+vector<int> g[hg];
+int indeg[hg];
+int dp[hg];
 
-const int MAXN = 100005;
+signed main() {
+  int n, m;
+  cin >> n >> m;
 
-vector<int> g[MAXN];
-int indeg[MAXN];
-int dp[MAXN];
+  for (int i = 0; i < m; i++) {
+    int x, y;
+    cin >> x >> y;
+    g[x].push_back(y);
+    indeg[y]++;
+  }
 
-int main() {
-    int n, m;
-    cin >> n >> m;
+  queue<int> q;
+  for (int i = 1; i <= n; i++)
+    if (indeg[i] == 0)
+      q.push(i);
 
-    for (int i = 0; i < m; i++) {
-        int x, y;
-        cin >> x >> y;
-        g[x].push_back(y);
-        indeg[y]++;
+  while (!q.empty()) {
+    int v = q.front();
+    q.pop();
+
+    for (int to : g[v]) {
+      dp[to] = max(dp[to], dp[v] + 1);
+      if (--indeg[to] == 0)
+        q.push(to);
     }
+  }
 
-    queue<int> q;
-    for (int i = 1; i <= n; i++)
-        if (indeg[i] == 0)
-            q.push(i);
-
-    while (!q.empty()) {
-        int v = q.front(); q.pop();
-
-        for (int to : g[v]) {
-            dp[to] = max(dp[to], dp[v] + 1);
-            if (--indeg[to] == 0)
-                q.push(to);
-        }
-    }
-
-    cout << *max_element(dp + 1, dp + n + 1);
+  cout << *max_element(dp + 1, dp + n + 1);
 }

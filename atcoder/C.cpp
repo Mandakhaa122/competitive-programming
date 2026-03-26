@@ -1,7 +1,4 @@
-#include <iostream>
-#include <vector>
-using namespace std;
-#define int long long int
+#include "a.h"
 struct lol {
   int a, b, c;
 };

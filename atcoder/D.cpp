@@ -1,9 +1,5 @@
-#include <algorithm>
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main() {
+#include "a.h"
+signed main() {
   int N;
   long long W;
   cin >> N >> W;
