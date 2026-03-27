@@ -1,9 +1,10 @@
+#include <algorithm>
 #include <iostream>
 #include <queue>
 #include <vector>
 using namespace std;
 #define int long long int
-vector<vector<int>> g(20000);
+vector<vector<int>> g(2000000);
 signed main() {
   int m, n, x, y;
   cin >> n >> m;
@@ -27,6 +28,10 @@ signed main() {
         q.push(it);
       }
     }
+  }
+  if (!vis[n]) {
+    cout << "IMPOSSIBLE";
+    return 0;
   }
   vector<int> path;
   for (int i = n; i != -1; i = parent[i]) {
