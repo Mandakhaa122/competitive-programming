@@ -1,6 +1,11 @@
-#include "a.h"
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+#define int long long int
+const int hg = 10000;
 vector<int> g[hg];
-int indeg[hg];
+int index[hg];
 int dp[hg];
 
 signed main() {
@@ -11,12 +16,12 @@ signed main() {
     int x, y;
     cin >> x >> y;
     g[x].push_back(y);
-    indeg[y]++;
+    index[y]++;
   }
 
   queue<int> q;
   for (int i = 1; i <= n; i++)
-    if (indeg[i] == 0)
+    if (index[i] == 0)
       q.push(i);
 
   while (!q.empty()) {
@@ -25,7 +30,7 @@ signed main() {
 
     for (int to : g[v]) {
       dp[to] = max(dp[to], dp[v] + 1);
-      if (--indeg[to] == 0)
+      if (--index[to] == 0)
         q.push(to);
     }
   }
