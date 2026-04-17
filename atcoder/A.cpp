@@ -1,4 +1,7 @@
-#include "a.h"
+#include <iostream>
+#include <vector>
+#define int long long int
+using namespace std;
 signed main() {
   int a;
   cin >> a;

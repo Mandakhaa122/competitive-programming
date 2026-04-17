@@ -1,4 +1,9 @@
-#include "a.h"
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+#define int long long int
 
 string LCS(const string &X, const string &Y) {
   int m = X.size(), n = Y.size();

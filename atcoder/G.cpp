@@ -1,39 +1,42 @@
 #include <iostream>
-#include <queue>
 #include <vector>
 using namespace std;
-#define int long long int
-const int hg = 10000;
-vector<int> g[hg];
-int index[hg];
-int dp[hg];
+const int MAX_N = 1e5 + 5;
+vector<int> longest_path(MAX_N, -1);
+vector<vector<int>> graph(MAX_N);
 
-signed main() {
-  int n, m;
-  cin >> n >> m;
+int dfs(int v) {
+  if (longest_path[v] != -1) {
+    return longest_path[v];
+  }
 
-  for (int i = 0; i < m; i++) {
+  int longest_child_path = 0;
+
+  for (auto it : graph[v]) {
+    int child = it;
+
+    longest_child_path = max(longest_child_path, dfs(child));
+  }
+
+  longest_path[v] = 1 + longest_child_path;
+
+  return longest_path[v];
+}
+
+int main() {
+  int no_of_vertices, no_of_edges;
+  cin >> no_of_vertices >> no_of_edges;
+
+  for (int i = 1; i <= no_of_edges; i++) {
     int x, y;
     cin >> x >> y;
-    g[x].push_back(y);
-    index[y]++;
+
+    graph[x].push_back(y);
   }
-
-  queue<int> q;
-  for (int i = 1; i <= n; i++)
-    if (index[i] == 0)
-      q.push(i);
-
-  while (!q.empty()) {
-    int v = q.front();
-    q.pop();
-
-    for (int to : g[v]) {
-      dp[to] = max(dp[to], dp[v] + 1);
-      if (--index[to] == 0)
-        q.push(to);
-    }
-  }
-
-  cout << *max_element(dp + 1, dp + n + 1);
+  int vertices_on_longest_path = 0;
+  for (int i = 1; i <= no_of_vertices; i++)
+    vertices_on_longest_path = max(vertices_on_longest_path, dfs(i));
+  int edges_on_longest_path = vertices_on_longest_path - 1;
+  cout << edges_on_longest_path;
+  return 0;
 }
