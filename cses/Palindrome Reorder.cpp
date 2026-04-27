@@ -2,8 +2,6 @@
 #include <map>
 #include <string>
 #define int long long int
-#define f first
-#define s second
 using namespace std;
 signed main() {
   string s;
