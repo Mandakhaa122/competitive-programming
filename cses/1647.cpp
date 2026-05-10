@@ -1,5 +1,8 @@
-#include "../lol.h"
+#include <iostream>
+#include <vector>
+using namespace std;
 int n, q;
+const int upper = 1e5;
 vector<int> a(upper);
 vector<int> tree(upper * 4);
 void create(int loc, int first, int last) {
