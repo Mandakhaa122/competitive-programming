@@ -1,55 +1,67 @@
 #include <iostream>
 #include <vector>
-#define int long long int
 using namespace std;
-signed main() {
-  int a;
+int change1, change2;
+int a;
+vector<vector<int>> v(3001, vector<int>(3001, 1000));
+vector<char> s;
+int check(int mor, int bagan) {
+  return min(v[mor + 1][bagan], v[mor][bagan + 1]);
+}
+int check1(int mor1, int bagan1, int mor2, int bagan2) {
+  s.push_back(char(v[mor1 - 1][bagan1]));
+  int res1, res2;
+  res1 = check(mor1, bagan1);
+  res2 = check(mor2, bagan2);
+  if (res1 > res2) {
+    change2++;
+    return 2;
+  }
+  if (res1 < res2) {
+    change1++;
+    return 1;
+  }
+  if (res1 == v[mor1][bagan2]) {
+    s.push_back(char(res1));
+    return 0;
+  } else {
+    if (check1(mor1 + 1, bagan1, mor2, bagan2 + 1) == 1) {
+    }
+  }
+}
+void solve(int mor, int bagan) {
+  s.push_back(char(v[mor][bagan]));
+  if (mor == bagan && bagan == a) {
+  } else {
+    if (v[mor + 1][bagan] == v[mor][bagan + 1]) {
+      change1 = 0;
+      change2 = 0;
+      if (check1(mor + 1, bagan, mor, bagan + 1) == 1) {
+        mor += change1;
+        bagan += change2;
+      }
+    } else {
+      if (v[mor + 1][bagan] < v[mor][bagan + 1]) {
+        mor++;
+        solve(mor, bagan);
+      } else {
+        bagan++;
+        solve(mor, bagan);
+      }
+    }
+  }
+}
+int main() {
   cin >> a;
-  vector<vector<char>> v(a + 1, vector<char>(a + 1));
-  vector<vector<string>> dp(a + 1, vector<string>(a + 1));
+  char x;
   for (int i = 1; i <= a; i++) {
     for (int j = 1; j <= a; j++) {
-      cin >> v[i][j];
+      cin >> x;
+      v[i][j] = int(x);
     }
   }
-  dp[1][1] = v[1][1];
-  for (int i = 2; i <= a; i++) {
-    dp[1][i] = dp[1][i - 1] + v[1][i];
-  }
-  for (int i = 2; i <= a; i++) {
-    dp[i][1] = dp[i - 1][1] + v[i][1];
-  }
-  for (int i = 2; i <= a; i++) {
-    for (int j = 2; j <= a; j++) {
-      int value1 = 0, value2 = 0;
-      for (int it : dp[i][j - 1]) {
-        value1 += it;
-      }
-      for (int it : dp[i - 1][j]) {
-        value2 += it;
-      }
-      if (value1 == value2) {
-        string s1, s2;
-        s1 = dp[i][j - 1];
-        s2 = dp[i - 1][j];
-        for (int l = 0; l < s1.length(); l++) {
-          if (s1[i] == s2[i])
-            continue;
-          if (s1[i] > s2[i]) {
-            dp[i][j] = dp[i][j - 1] + v[i][j];
-            break;
-          } else {
-            dp[i][j] = dp[i - 1][j] + v[i][j];
-            break;
-          }
-        }
-        continue;
-      }
-      if (value2 > value1)
-        dp[i][j] = dp[i][j - 1] + v[i][j];
-      else
-        dp[i][j] = dp[i - 1][j] + v[i][j];
-    }
-  }
-  cout << dp[4][4];
+  int i = 1, j = 1;
+  solve(i, j);
+  for (char it : s)
+    cout << it;
 }

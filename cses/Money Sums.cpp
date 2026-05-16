@@ -1,24 +1,30 @@
 #include <iostream>
 #include <set>
 #include <vector>
-#define int long long int
 using namespace std;
+const int MOD = 1e9 + 7, MAX = 1000000;
+#define int long long int
+#define v_make vector<int>
+#define s_make set<int>
+#define endl '\n'
+v_make ans(MAX + 1);
+int n, x, m;
 signed main() {
-  int a;
-  cin >> a;
-  set<int> se;
-  vector<vector<int>> s(a + 1);
-  for (int i = 0; i < a; i++) {
-    int x;
+  ios_base::sync_with_stdio(false);
+  cin.tie(NULL);
+  cin >> n;
+  s_make s, temp;
+  for (int i = 0; i < n; i++) {
     cin >> x;
-    cin >> s[i][0];
-    se.insert(x);
-  }
-  for (int i = 0; i < a; i++) {
-    for (int j = i + 1; j < a; j++) {
+    for (int it : s) {
+      temp.insert(it);
     }
-    cout << se.size() << endl;
-    for (auto it : se) {
-      cout << it << " ";
+    for (int it : temp) {
+      s.insert(x + it);
     }
+    s.insert(x);
   }
+  cout << s.size() << endl;
+  for (int it : s)
+    cout << it << " ";
+}
