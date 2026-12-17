@@ -1,6 +1,6 @@
 <<<<<<< HEAD
 whisper.cpp/
-.pipa/
+/atcoder/*
 =======
 # Ignore compiled binaries
 *.exe

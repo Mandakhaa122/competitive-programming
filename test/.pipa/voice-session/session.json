@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "managed_by": "pipa-huddle-beta",
+  "script_path": "/home/enkhmandakh/.agents/skills/pipa-huddle-beta/scripts/start-voice-session.mjs",
+  "mode": "local",
+  "pid": 11639,
+  "opencode_session_id": null,
+  "opencode_model": "opencode/big-pickle",
+  "huddle_session_state": "creates_on_first_turn",
+  "huddle_context": "none",
+  "pid_path": "/home/enkhmandakh/Coding/test/.pipa/voice-session/bridge.pid",
+  "log_path": "/home/enkhmandakh/Coding/test/.pipa/voice-session/bridge.log",
+  "metadata_path": "/home/enkhmandakh/Coding/test/.pipa/voice-session/session.json",
+  "ready_path": "/home/enkhmandakh/Coding/test/.pipa/voice-session/ready.json",
+  "browser_url": "http://127.0.0.1:8787",
+  "relay_state": "local_ready",
+  "pairing_expires_at": null,
+  "stop_command": "kill 11639"
+}
