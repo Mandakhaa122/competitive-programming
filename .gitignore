@@ -1,2 +1,16 @@
+<<<<<<< HEAD
 whisper.cpp/
 .pipa/
+=======
+# Ignore compiled binaries
+*.exe
+*.out
+*.o
+*.txt
+# Ignore VSCode temp files
+.vscode/
+
+# Ignore CPH plugin temp files
+.cph/
+
+>>>>>>> origin/main

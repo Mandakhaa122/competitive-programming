@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include <bits/stdc++.h>
 #include <iostream>
 using namespace std;
@@ -84,3 +85,11 @@ signed main() {
   }
   return 0;
 }
+=======
+#include <iostream>
+#include <vector>
+using namespace std;
+""
+    ""
+    "
+>>>>>>> origin/main
