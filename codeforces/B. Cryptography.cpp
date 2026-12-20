@@ -12,13 +12,13 @@ const int MOD = 1e9 + 7, N = 1e5;
 #define int long long int
 #define pb push_back
 #define all(x) (x).begin(), (x).end()
-int n, m, r;
+int n, m, mod;
 vector<vector<vector<int>>> v, tree;
 vector<vector<int>> multiply(vector<vector<int>> A, vector<vector<int>> B) {
   vector<vector<int>> C(2, vector<int>(2));
   for (int i = 0; i < 2; i++) {
     for (int j = 0; j < 2; j++) {
-      C[i][j] = (A[i][0] * B[0][j] + A[i][1] * B[1][j]) % r;
+      C[i][j] = (A[i][0] * B[0][j] + A[i][1] * B[1][j]) % mod;
     }
   }
   return C;
@@ -33,8 +33,19 @@ vector<vector<int>> build(int l, int r, int node) {
   vector<vector<int>> B = build(mid + 1, r, node * 2 + 1);
   return tree[node] = multiply(A, B);
 }
-vector<vector<int>> query(int l) void solve() {
-  cin >> r >> n >> m;
+vector<vector<int>> query(int l, int r, int node, int tl, int tr) {
+  if (l > r || tr < l || tl > r)
+    return {{1, 0}, {0, 1}};
+  if (l >= tl && tr >= r) {
+    return tree[node];
+  }
+  int mid = (l + r) / 2;
+  vector<vector<int>> ans = query(l, mid, node * 2, tl, tr);
+  ans = multiply(ans, query(mid + 1, r, node * 2 + 1, tl, tr));
+  return ans;
+}
+void solve() {
+  cin >> mod >> n >> m;
   v.resize(n, vector<vector<int>>(2, vector<int>(2)));
   tree.resize(n * 4, vector<vector<int>>(2, vector<int>(2)));
   for (int i = 0; i < n; i++) {
@@ -51,6 +62,12 @@ vector<vector<int>> query(int l) void solve() {
     l--;
     r--;
     vector<vector<int>> ans = query(0, n - 1, 1, l, r);
+    for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++)
+        cout << ans[i][j] << " ";
+      cout << endl;
+    }
+    cout << endl;
   }
 }
 
