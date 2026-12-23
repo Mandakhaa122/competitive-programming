@@ -18,9 +18,7 @@ void solve() {
 
   string s;
   cin >> s;
-
   vector<int> pref(n + 1, 0);
-  vector<int> suff(n + 1, 0);
 
   for (int i = 0; i < n; i++) {
     if (s[i] == 'o') {
@@ -28,21 +26,21 @@ void solve() {
     } else
       pref[i + 1] = pref[i];
   }
-
+  int after = -1;
   for (int i = n - 1; i >= 0; i--) {
     if (s[i] == 'l') {
-      suff[i] = suff[i + 1] + 1;
-    } else
-      suff[i] = suff[i + 1];
+      after = i;
+      break;
+    }
   }
 
   int ans = 0;
 
-  for (int i = 0; i < n - 1; i++) {
+  for (int i = 1; i < n - 1; i++) {
     int w = 0, l = 0;
     if (s[i] != 'w')
       w++;
-    if (suff[i + 1] == 0)
+    if (after <= i)
       l++;
 
     int gamble = k - w - l;
