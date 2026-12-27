@@ -14,7 +14,7 @@ const int MOD = 1e9 + 7, N = 1e5;
 #define all(x) (x).begin(), (x).end()
 int n, m;
 struct Node {
-  vector<int> count = vector<int>(41, 0);
+  array<int, 41> count{};
   int inverse = 0;
 };
 vector<Node> tree;
