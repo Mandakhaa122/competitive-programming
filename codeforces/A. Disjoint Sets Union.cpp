@@ -43,7 +43,7 @@ void solve() {
       merge(v, u);
     }
     if (s == "get") {
-      if (get(v) == get(u)) {
+      if (get(u) == get(v)) {
         cout << "YES\n";
       } else
         cout << "NO\n";
